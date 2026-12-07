@@ -261,7 +261,8 @@ HuaSideload/               the iPhone app (SwiftUI)
   WatchFacePackage.swift   reads .hwt watch face packages (minimal zip reader)
   WatchSpeaker.swift       iPhone audio on the watch speaker (CallKit incoming call + HFP), volume gestures
   HelloFeature.swift       sample feature
-  Localization.swift       English / Turkish
+  Localization.swift       English / Turkish, L("English", "Turkish")
+  Translations.swift       Spanish / Catalan, keyed by the English text (tools/check-translations.py lists missing ones)
 watch-apps/sample/         sample watch app (lite wearable JS)
 watch-apps/dino|flappy|snake/   ready-made games
 WatchFaces/                ready-made watch faces (.hwt), bundled into the iPhone app

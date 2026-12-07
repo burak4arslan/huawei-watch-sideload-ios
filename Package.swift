@@ -11,7 +11,7 @@ let package = Package(
             name: "HuaSideloadParsing",
             path: "HuaSideload",
             exclude: ["Assets.xcassets"],
-            sources: ["HiChainJSON.swift", "HuaweiProtocol.swift", "Localization.swift", "PairingSetup.swift",
+            sources: ["HiChainJSON.swift", "HuaweiProtocol.swift", "Localization.swift", "Translations.swift", "PairingSetup.swift",
                       "WatchFaceSupport.swift", "WatchFacePackage.swift", "CredentialStore.swift", "HWTAnalyzer.swift",
                       "HuaweiAuth.swift", "HiChainLite.swift"]
         ),
