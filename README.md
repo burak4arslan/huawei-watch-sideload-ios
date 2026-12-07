@@ -25,7 +25,7 @@ and two watch faces are included.
 > watch reset itself. Not a big loss usually, you just set it up with Huawei Health again, but double-check the ID first.
 
 The Huawei protocol is a Swift port of [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge)'s
-implementation. The app UI is available in **English, Turkish, Spanish and Catalan** (globe menu, top right).
+implementation. The app UI is available in **English, Turkish, Spanish, Catalan, German, French, Portuguese, Russian and Simplified Chinese** (globe menu, top right).
 
 > 🛠 **Building your own watch apps or features?** Everything for developers is in the
 > **[developer guide](docs/DEVELOPMENT.md)**: signing, the sample app, the games, messaging with the phone,
@@ -144,7 +144,7 @@ the watch's player, the watch speaker and your own features) and **Log**.
 
 **UDID:** after pairing it appears on the **Watch** tab under Status, hidden. **Show identity** reveals it, **Copy UDID** copies it. You need it for the debug profile ([developer guide](docs/DEVELOPMENT.md#21-huawei-developer-account-and-signing-once)).
 
-**Language:** the globe menu (top right) switches between English, Turkish, Spanish and Catalan. The first launch follows the phone's language.
+**Language:** the globe menu (top right) switches between English, Turkish, Spanish, Catalan, German, French, Portuguese, Russian and Simplified Chinese. The first launch follows the phone's language.
 
 **In the background:** leave HuaSideload in the background, don't swipe it away in the app switcher. If iOS closes it
 to free memory, iOS keeps the connection to the watch and opens the app again in the background when the watch needs

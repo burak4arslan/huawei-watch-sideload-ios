@@ -72,7 +72,9 @@ final class LocalizationTests: XCTestCase {
         func specifiers(_ s: String) -> [String] {
             spec.matches(in: s, range: NSRange(s.startIndex..., in: s)).map { (s as NSString).substring(with: $0.range) }.sorted()
         }
-        for (name, table) in [("spanish", Translations.spanish), ("catalan", Translations.catalan)] {
+        for (name, table) in [("spanish", Translations.spanish), ("catalan", Translations.catalan), ("german", Translations.german),
+                              ("french", Translations.french), ("portuguese", Translations.portuguese),
+                              ("russian", Translations.russian), ("chineseSimplified", Translations.chineseSimplified)] {
             for (english, translated) in table {
                 XCTAssertEqual(specifiers(english), specifiers(translated), "\(name): \(english)")
             }

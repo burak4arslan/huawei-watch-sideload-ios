@@ -1,15 +1,20 @@
 import Foundation
 
-// In-app language (English / Turkish / Spanish / Catalan), chosen from the globe menu on the main screen.
+// In-app language (English, Turkish, Spanish, Catalan, German, French, Portuguese, Russian, Simplified Chinese), chosen from the globe menu on the main screen.
 // The first launch follows the phone's language; English is the default for everything else.
 //
-// Calls stay L("English", "Turkish"). Spanish and Catalan come from the tables in Translations.swift, keyed by the
+// Calls stay L("English", "Turkish"). The other languages come from the tables in Translations.swift, keyed by the
 // English text with %@ in place of each interpolated value. A text missing from a table (e.g. a new one) shows in English.
 enum AppLanguage: String, CaseIterable, Identifiable {
     case english = "en"
     case turkish = "tr"
     case spanish = "es"
     case catalan = "ca"
+    case german = "de"
+    case french = "fr"
+    case portuguese = "pt"
+    case russian = "ru"
+    case chineseSimplified = "zh-Hans"
 
     static let storageKey = "appLanguage"
 
@@ -21,6 +26,11 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         case .turkish: return "Türkçe"
         case .spanish: return "Español"
         case .catalan: return "Català"
+        case .german: return "Deutsch"
+        case .french: return "Français"
+        case .portuguese: return "Português"
+        case .russian: return "Русский"
+        case .chineseSimplified: return "简体中文"
         }
     }
 
@@ -107,6 +117,11 @@ func L(_ english: LocalizedText, _ turkish: String) -> String {
     case .turkish: return turkish
     case .spanish: return english.translated(Translations.spanish)
     case .catalan: return english.translated(Translations.catalan)
+    case .german: return english.translated(Translations.german)
+    case .french: return english.translated(Translations.french)
+    case .portuguese: return english.translated(Translations.portuguese)
+    case .russian: return english.translated(Translations.russian)
+    case .chineseSimplified: return english.translated(Translations.chineseSimplified)
     }
 }
 
