@@ -199,7 +199,11 @@ watch was set up with, then **Forget pairing** → **Pair** and install again
 one the watch says the accounts don't match and may reset itself, so you'd have to set it up with Huawei Health again.
 The face stays on the watch after you switch back to Huawei Health.
 
-<img src="docs/face-donen.png" width="110" alt="Donen watch face"> <img src="docs/face-light-speed.png" width="110" alt="Light Speed watch face">
+**Example faces made with HuaSideload:**
+
+| <img src="docs/face-donen.png" width="120" alt="Donen watch face"> | <img src="docs/face-light-speed.png" width="120" alt="Light Speed watch face"> | <img src="docs/face-gauge.png" width="120" alt="Gauge watch face"> | <img src="docs/face-robot.png" width="120" alt="Robot watch face"> |
+|:---:|:---:|:---:|:---:|
+| Donen | Light Speed | Gauge | Robot |
 
 ---
 
