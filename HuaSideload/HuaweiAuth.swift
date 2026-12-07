@@ -369,22 +369,36 @@ enum ProductInfo {
             .reduce(HuaweiTLV()) { $0.with($1) }
     }
 
-    static var serialPrefix: String { L("Serial number: ", "Seri no: ") }
-    static var namePrefix: String { L("Device name: ", "Cihaz adı: ") }
-    static var firmwarePrefix: String { L("Firmware: ", "Yazılım sürümü: ") }
-
-    static func describe(_ tlv: HuaweiTLV) -> [String] {
+    static func describe(_ tlv: HuaweiTLV) -> [WatchInfoLine] {
         func text(_ tag: UInt8) -> String? {
             guard let v = tlv.value(tag), !v.isEmpty else { return nil }
             return String(decoding: v, as: UTF8.self).trimmingCharacters(in: .whitespacesAndNewlines.union(.controlCharacters))
         }
-        var lines: [String] = []
-        if let s = text(0x0A) { lines.append("Model: \(s)") }
-        if let s = text(0x11) { lines.append(namePrefix + s) }
-        if let s = text(0x07) { lines.append(firmwarePrefix + s) }
-        if let s = text(0x03) { lines.append(L("Hardware: ", "Donanım sürümü: ") + s) }
-        if let s = text(0x09) { lines.append(serialPrefix + s) }
+        var lines: [WatchInfoLine] = []
+        if let s = text(0x0A) { lines.append(.model(s)) }
+        if let s = text(0x11) { lines.append(.name(s)) }
+        if let s = text(0x07) { lines.append(.firmware(s)) }
+        if let s = text(0x03) { lines.append(.hardware(s)) }
+        if let s = text(0x09) { lines.append(.serial(s)) }
         return lines
+    }
+}
+
+// One line of the watch's info on the Watch tab. Kept as values, so the text follows a later language change.
+enum WatchInfoLine: Hashable {
+    case model(String), name(String), firmware(String), hardware(String), serial(String)
+    case faceScreen(resolution: String, code: String, engine: String)
+
+    var text: String {
+        switch self {
+        case .model(let s): return L("Model: ", "Model: ") + s
+        case .name(let s): return L("Device name: ", "Cihaz adı: ") + s
+        case .firmware(let s): return L("Firmware: ", "Yazılım sürümü: ") + s
+        case .hardware(let s): return L("Hardware: ", "Donanım sürümü: ") + s
+        case .serial(let s): return L("Serial number: ", "Seri no: ") + s
+        case let .faceScreen(resolution, code, engine):
+            return L("Watch face screen: \(resolution) (\(code)), engine \(engine)", "Kadran ekranı: \(resolution) (\(code)), motor \(engine)")
+        }
     }
 }
 

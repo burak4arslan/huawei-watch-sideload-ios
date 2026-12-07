@@ -4,6 +4,7 @@
 
 enum Translations {
     static let spanish: [String: String] = [
+        "Model: ": "Modelo: ",
         "Forget pairing": "Olvidar vinculación",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "Úsalo si el reloj se ha restablecido o la vinculación se ha estropeado. También desconecta; la próxima vinculación empieza desde el paso del PIN.",
         "Watch": "Reloj",
@@ -574,6 +575,7 @@ enum Translations {
     ]
 
     static let catalan: [String: String] = [
+        "Model: ": "Model: ",
         "Forget pairing": "Oblidar la vinculació",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "Fes-ho servir si el rellotge s'ha restablert o la vinculació s'ha espatllat. També desconnecta; la propera vinculació comença des del pas del PIN.",
         "Watch": "Rellotge",
@@ -1144,6 +1146,7 @@ enum Translations {
     ]
 
     static let german: [String: String] = [
+        "Model: ": "Modell: ",
         "Forget pairing": "Kopplung vergessen",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "Verwende das, wenn die Uhr zurückgesetzt wurde oder die Kopplung defekt ist. Die Verbindung wird ebenfalls getrennt; die nächste Kopplung beginnt beim PIN-Schritt.",
         "Watch": "Uhr",
@@ -1714,6 +1717,7 @@ enum Translations {
     ]
 
     static let french: [String: String] = [
+        "Model: ": "Modèle : ",
         "Forget pairing": "Oublier l'association",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "À utiliser si la montre a été réinitialisée ou si l'association est cassée. Cela déconnecte aussi ; la prochaine association repart de l'étape du code PIN.",
         "Watch": "Montre",
@@ -2284,6 +2288,7 @@ enum Translations {
     ]
 
     static let portuguese: [String: String] = [
+        "Model: ": "Modelo: ",
         "Forget pairing": "Esquecer pareamento",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "Use isto se o relógio foi redefinido ou o pareamento quebrou. Também desconecta; o próximo pareamento começa na etapa do PIN.",
         "Watch": "Relógio",
@@ -2854,6 +2859,7 @@ enum Translations {
     ]
 
     static let russian: [String: String] = [
+        "Model: ": "Модель: ",
         "Forget pairing": "Забыть сопряжение",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "Используйте, если часы были сброшены или сопряжение сломалось. Также отключает часы; следующее сопряжение начнётся с шага PIN-кода.",
         "Watch": "Часы",
@@ -3424,6 +3430,7 @@ enum Translations {
     ]
 
     static let chineseSimplified: [String: String] = [
+        "Model: ": "型号：",
         "Forget pairing": "忘记配对",
         "Use this if the watch was reset or pairing broke. It also disconnects; the next pairing starts from the PIN step.": "手表被重置或配对失效时使用。也会断开连接；下次配对将从 PIN 码步骤开始。",
         "Watch": "手表",

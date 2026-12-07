@@ -706,7 +706,7 @@ final class HuaweiSession {
         return level
     }
 
-    func productInfo() async throws -> [String] {
+    func productInfo() async throws -> [WatchInfoLine] {
         let response = try await request(0x01, ProductInfo.commandId, ProductInfo.request(), label: L("Watch info", "Saat bilgisi"))
         guard let tlv = response.tlv else { throw HuaweiAuthError.unexpected("ProductInfo TLV") }
         return ProductInfo.describe(tlv)

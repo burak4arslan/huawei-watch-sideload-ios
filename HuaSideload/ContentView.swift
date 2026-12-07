@@ -155,7 +155,7 @@ struct ContentView: View {
                 LabeledContent(L("Battery", "Pil"), value: "\(battery)%")
             }
             if !filmMode {
-                ForEach(link.watchInfo, id: \.self) { Text(link.display($0)).font(.callout) }
+                ForEach(link.watchInfo, id: \.self) { Text(link.display($0.text)).font(.callout) }
             }
             // In filming mode only once paired (an identity left over from the last session must not show before pairing)
             if let udid = link.watchUDID, link.isPaired || !filmMode {
@@ -310,7 +310,7 @@ struct ContentView: View {
     private var logSection: some View {
         Section {
             Toggle(L("Pairing diagnostics (no keys)", "Eşleşme tanılaması (anahtarsız)"), isOn: $pairingDiagnostics)
-            ForEach(link.log.reversed()) { LogRow(entry: $0, text: link.display($0.text)) }
+            ForEach(link.log.reversed()) { LogRow(entry: $0, text: link.display($0)) }
         } header: {
             HStack {
                 Text(L("Log (newest first)", "Log (en yeni üstte)"))

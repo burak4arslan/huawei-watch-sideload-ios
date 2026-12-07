@@ -17,6 +17,7 @@ struct LogEntry: Identifiable {
     let time = Date()
     let kind: LogKind
     let text: String
+    var isDump = false  // raw packet dump: may hold identity details, hidden whole unless identity is shown
 }
 
 @MainActor
@@ -50,7 +51,7 @@ final class WatchLink: NSObject, ObservableObject {
     @Published private(set) var advertisedMAC: [UUID: String] = [:]
     @Published private(set) var busy: String?
     @Published private(set) var battery: Int?
-    @Published private(set) var watchInfo: [String] = []
+    @Published private(set) var watchInfo: [WatchInfoLine] = []
     // From the device info: picks the watch face install mode and upload method (WatchFaceAdvice)
     @Published private(set) var deviceName: String?
     @Published private(set) var firmware: String?
@@ -223,7 +224,7 @@ final class WatchLink: NSObject, ObservableObject {
             case .success: mark = "✓ "
             case .error: mark = "✗ "
             }
-            return "[\(formatter.string(from: entry.time))] \(mark)\(display(entry.text))"
+            return "[\(formatter.string(from: entry.time))] \(mark)\(display(entry))"
         }.joined(separator: "\n")
     }
 
@@ -1110,9 +1111,9 @@ final class WatchLink: NSObject, ObservableObject {
         battery = level
         append(.success, L("Battery: \(level)%", "Pil: %\(level)"))
         let info = try await session.productInfo()
-        let serialPrefix = ProductInfo.serialPrefix
-        for line in info where line.hasPrefix(serialPrefix) { addSecret(String(line.dropFirst(serialPrefix.count))) }
-        if let serial = info.first(where: { $0.hasPrefix(serialPrefix) }).map({ String($0.dropFirst(serialPrefix.count)) }),
+        let serial = info.lazy.compactMap { if case .serial(let s) = $0 { return s } else { return nil } }.first
+        if let serial { addSecret(serial) }
+        if let serial,
            let mac = session.negotiationMAC {
             addSecret(mac)
             let udid = ProductInfo.developerUDID(serial: serial, mac: mac)
@@ -1123,10 +1124,9 @@ final class WatchLink: NSObject, ObservableObject {
                                : L("Developer UDID calculated; it differs from the UDID above (see Status)", "Geliştirici UDID'si hesaplandı; yukarıdaki UDID'den farklı (Durum bölümünde)"))
         }
         watchInfo = info
-        info.forEach { append(.info, $0) }
-        func field(_ prefix: String) -> String? { info.first { $0.hasPrefix(prefix) }.map { String($0.dropFirst(prefix.count)) } }
-        deviceName = field(ProductInfo.namePrefix)
-        firmware = field(ProductInfo.firmwarePrefix)
+        info.forEach { append(.info, $0.text) }
+        deviceName = info.lazy.compactMap { if case .name(let s) = $0 { return s } else { return nil } }.first
+        firmware = info.lazy.compactMap { if case .firmware(let s) = $0 { return s } else { return nil } }.first
         // A watch seen for the first time starts in the install mode that suits it; after that the user's choice stays
         let defaults = UserDefaults.standard
         if let deviceName, defaults.string(forKey: Self.replaceModeWatchKey) != deviceName {
@@ -1155,10 +1155,9 @@ final class WatchLink: NSObject, ObservableObject {
         if services.contains(WatchFaceService.serviceId), let params = try? await session.watchFaceParams() {
             watchFaceParams = params
             let code = WatchFaceScreen.resolutions.first { $0.value == params.resolution }?.key ?? "?"
-            let line = L("Watch face screen: \(params.resolution) (\(code)), engine \(params.maxVersion)",
-                         "Kadran ekranı: \(params.resolution) (\(code)), motor \(params.maxVersion)")
+            let line = WatchInfoLine.faceScreen(resolution: params.resolution, code: code, engine: params.maxVersion)
             watchInfo.append(line)
-            append(.info, line)
+            append(.info, line.text)
         }
     }
 
@@ -1368,9 +1367,9 @@ final class WatchLink: NSObject, ObservableObject {
         append(.received, header)
 
         if let tlv = packet.tlv {
-            append(.info, "TLV: \(String(tlv.description.prefix(300)))")
+            append(.info, "TLV: \(String(tlv.description.prefix(300)))", dump: true)
         } else {
-            append(.info, L("Body: ", "Gövde: ") + Array(packet.body.prefix(100)).hex)
+            append(.info, L("Body: ", "Gövde: ") + Array(packet.body.prefix(100)).hex, dump: true)
         }
 
         if let code = packet.resultCode, code != HuaweiPacket.resultSuccess,
@@ -1400,13 +1399,17 @@ final class WatchLink: NSObject, ObservableObject {
     // MAC addresses (AA:BB:CC:DD:EE:FF) are always masked
     private static let macPattern = try! NSRegularExpression(pattern: "([0-9A-Fa-f]{2}[:-]){5}[0-9A-Fa-f]{2}")
 
-    func display(_ text: String) -> String {
-        guard !revealIdentity else { return text }
-        // Raw packet dumps can contain pieces of identity details
-        for prefix in ["Raw data", "Ham veri", "TLV: ", "Body: ", "Gövde: "] where text.hasPrefix(prefix) {
-            let head = text.split(separator: ":", maxSplits: 1).first.map(String.init) ?? prefix
+    func display(_ entry: LogEntry) -> String {
+        if entry.isDump, !revealIdentity {
+            // Raw packet dumps can contain pieces of identity details
+            let head = entry.text.split(separator: ":", maxSplits: 1).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
             return head + L(": (hidden)", ": (gizli)")
         }
+        return display(entry.text)
+    }
+
+    func display(_ text: String) -> String {
+        guard !revealIdentity else { return text }
         var result = text
         for secret in secrets { result = result.replacingOccurrences(of: secret, with: "••••") }
         let range = NSRange(result.startIndex..., in: result)
@@ -1415,9 +1418,9 @@ final class WatchLink: NSObject, ObservableObject {
 
     func clearLog() { log.removeAll() }
 
-    private func append(_ kind: LogKind, _ text: String) {
+    private func append(_ kind: LogKind, _ text: String, dump: Bool = false) {
         print("[HuaSideload] \(text)")
-        log.append(LogEntry(kind: kind, text: text))
+        log.append(LogEntry(kind: kind, text: text, isDump: dump))
         if log.count > 1000 { log.removeFirst(log.count - 1000) }
     }
 
@@ -1587,7 +1590,7 @@ extension WatchLink: @preconcurrency CBPeripheralDelegate {
         }
         guard let data = characteristic.value, characteristic.uuid == notifyUUID else { return }
         let bytes = [UInt8](data)
-        append(.received, L("Raw data (\(bytes.count) bytes): ", "Ham veri (\(bytes.count) bayt): ") + Array(bytes.prefix(64)).hex + (bytes.count > 64 ? " …" : ""))
+        append(.received, L("Raw data (\(bytes.count) bytes): ", "Ham veri (\(bytes.count) bayt): ") + Array(bytes.prefix(64)).hex + (bytes.count > 64 ? " …" : ""), dump: true)
 
         for result in parser.feed(bytes) {
             switch result {
