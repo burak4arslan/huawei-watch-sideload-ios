@@ -53,7 +53,7 @@ protocol WatchFeatureHost: AnyObject {
     var speaker: WatchSpeaker { get }
     // Events from the watch wake the app in the background; this asks iOS for time until the work is done
     func inBackground(_ name: String, _ work: @escaping () async -> Void)
-    func log(_ kind: LogKind, _ text: String)
+    func log(_ kind: LogKind, _ text: @autoclosure () -> String)
 }
 
 @MainActor

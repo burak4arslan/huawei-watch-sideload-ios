@@ -132,12 +132,17 @@ final class HuaweiSession {
     private let store = WatchStore()
     private let writeFrame: ([UInt8]) -> Void
     private let maxWriteLength: () -> Int
-    private let log: (LogKind, String) -> Void
+    private let logSink: (LogKind, () -> String) -> Void
 
-    init(writeFrame: @escaping ([UInt8]) -> Void, maxWriteLength: @escaping () -> Int, log: @escaping (LogKind, String) -> Void) {
+    init(writeFrame: @escaping ([UInt8]) -> Void, maxWriteLength: @escaping () -> Int, log: @escaping (LogKind, () -> String) -> Void) {
         self.writeFrame = writeFrame
         self.maxWriteLength = maxWriteLength
-        self.log = log
+        self.logSink = log
+    }
+
+    // Passed unevaluated, so WatchLink can build it in English (the log is always English)
+    private func log(_ kind: LogKind, _ text: @autoclosure () -> String) {
+        logSink(kind, text)
     }
 
     func reset() {

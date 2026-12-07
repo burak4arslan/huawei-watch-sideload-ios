@@ -34,7 +34,18 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         }
     }
 
+    // Set for one evaluation (see inEnglish): the log is always English, so logs pasted into issues read the same
+    @TaskLocal static var forced: AppLanguage?
+
+    /// The English text of whatever `text` builds with L(…). Pieces built earlier in another language (a label kept
+    /// in a variable, an error made before) are put back in English from what L(…) recently returned.
+    static func inEnglish(_ text: () -> String) -> String {
+        let english = $forced.withValue(.english) { text() }
+        return current == .english ? english : RecentTexts.toEnglish(english)
+    }
+
     static var current: AppLanguage {
+        if let forced { return forced }
         if let saved = UserDefaults.standard.string(forKey: storageKey), let language = AppLanguage(rawValue: saved) {
             return language
         }
@@ -108,10 +119,38 @@ struct LocalizedText: ExpressibleByStringInterpolation {
     }
 }
 
+/// What L(…) recently returned in another language, with the English text, so log lines can be made English.
+enum RecentTexts {
+    private static let lock = NSLock()
+    nonisolated(unsafe) private static var english: [String: String] = [:]
+
+    static func remember(_ shown: String, english text: String) {
+        // Short pieces ("VAR", "bayt") could match inside unrelated text
+        guard shown != text, shown.count >= 6 else { return }
+        lock.lock(); defer { lock.unlock() }
+        if english.count > 4000 { english.removeAll() }
+        english[shown] = text
+    }
+
+    static func toEnglish(_ line: String) -> String {
+        lock.lock()
+        let found = english.filter { line.contains($0.key) }
+        lock.unlock()
+        // Longest first, so a whole sentence wins over a piece of it
+        return found.sorted { $0.key.count > $1.key.count }.reduce(line) { $0.replacingOccurrences(of: $1.key, with: $1.value) }
+    }
+}
+
 /// Picks the text for the in-app language.
 /// No String overload: Swift 6.4 picks it even for interpolated literals, so their translations were lost.
 /// For a text kept in a variable, pass LocalizedText(stringLiteral: variable).
 func L(_ english: LocalizedText, _ turkish: String) -> String {
+    let shown = localized(english, turkish)
+    if AppLanguage.forced == nil { RecentTexts.remember(shown, english: english.english) }
+    return shown
+}
+
+private func localized(_ english: LocalizedText, _ turkish: String) -> String {
     switch AppLanguage.current {
     case .english: return english.english
     case .turkish: return turkish

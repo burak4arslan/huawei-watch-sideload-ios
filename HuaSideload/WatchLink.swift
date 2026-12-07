@@ -147,7 +147,7 @@ final class WatchLink: NSObject, ObservableObject {
         session = HuaweiSession(
             writeFrame: { [weak self] frame in self?.write(frame) },
             maxWriteLength: { [weak self] in self?.maxWriteLength ?? 182 },
-            log: { [weak self] kind, text in self?.append(kind, text) }
+            log: { [weak self] kind, text in self?.append(kind, text()) }
         )
         session.onMusicScreenOpened = { [weak self] in
             self?.append(.success, L("⌚ Music screen opened on the watch", "⌚ Saatte müzik ekranı açıldı"))
@@ -1403,7 +1403,7 @@ final class WatchLink: NSObject, ObservableObject {
         if entry.isDump, !revealIdentity {
             // Raw packet dumps can contain pieces of identity details
             let head = entry.text.split(separator: ":", maxSplits: 1).first.map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
-            return head + L(": (hidden)", ": (gizli)")
+            return head + ": (hidden)"
         }
         return display(entry.text)
     }
@@ -1418,7 +1418,9 @@ final class WatchLink: NSObject, ObservableObject {
 
     func clearLog() { log.removeAll() }
 
-    private func append(_ kind: LogKind, _ text: String, dump: Bool = false) {
+    // The log is always English, whatever the app's language: logs pasted into issues read the same for everyone
+    private func append(_ kind: LogKind, _ text: @autoclosure () -> String, dump: Bool = false) {
+        let text = AppLanguage.inEnglish(text)
         print("[HuaSideload] \(text)")
         log.append(LogEntry(kind: kind, text: text, isDump: dump))
         if log.count > 1000 { log.removeFirst(log.count - 1000) }
@@ -1453,8 +1455,8 @@ extension WatchLink: WatchFeatureHost {
         Task { await session.setMusicInfo(artist: top, title: main, playing: playing, volume: volumePercent * 15 / 100) }
     }
 
-    func log(_ kind: LogKind, _ text: String) {
-        append(kind, text)
+    func log(_ kind: LogKind, _ text: @autoclosure () -> String) {
+        append(kind, text())
     }
 }
 

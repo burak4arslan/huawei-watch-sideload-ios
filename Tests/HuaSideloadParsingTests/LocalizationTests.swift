@@ -80,4 +80,19 @@ final class LocalizationTests: XCTestCase {
             }
         }
     }
+
+    // The log is English in every language, also for pieces built before the log line (labels, errors)
+    func testLogLinesComeOutInEnglish() {
+        use(.german)
+        let n = 3
+        XCTAssertEqual(AppLanguage.inEnglish { L("installing \(n)%", "") }, "installing 3%")
+        let label = L("2/4 Security negotiation", "2/4 Güvenlik müzakeresi")
+        XCTAssertEqual(label, "2/4 Sicherheitsaushandlung")
+        XCTAssertEqual(AppLanguage.inEnglish { L("Sent to the watch: \"\(label)\"", "") },
+                       "Sent to the watch: \"2/4 Security negotiation\"")
+        use(.turkish)
+        let step = L("Setup status", "Kurulum durumu")
+        XCTAssertEqual(AppLanguage.inEnglish { "\(step) " + L(" (no answer)", " (cevapsız)") }, "Setup status  (no answer)")
+        XCTAssertEqual(L("Pair", "Eşleştir"), "Eşleştir")
+    }
 }
