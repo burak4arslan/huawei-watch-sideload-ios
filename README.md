@@ -199,12 +199,7 @@ watch was set up with, then **Forget pairing** → **Pair** and install again
 one the watch says the accounts don't match and may reset itself, so you'd have to set it up with Huawei Health again.
 The face stays on the watch after you switch back to Huawei Health.
 
-| | | |
-|---|---|---|
-| <img src="docs/face-donen.png" width="180" alt="Donen watch face"> | **Donen** ("spinning" in Turkish) | no hands: the hour, minute and second rings turn under a fixed red window |
-| <img src="docs/face-light-speed.png" width="180" alt="Light Speed watch face"> | **Light Speed** | analog hands over streaks of light |
-
-Both are made for 466×466 round screens (tested on a GT 3 SE).
+<img src="docs/face-donen.png" width="110" alt="Donen watch face"> <img src="docs/face-light-speed.png" width="110" alt="Light Speed watch face">
 
 ---
 
