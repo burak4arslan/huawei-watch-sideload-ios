@@ -42,7 +42,7 @@ struct PhotoFaceSettingsView: View {
                 if current.style != Self.photoOnlyStyle {
                     Section(L("Layout", "Düzen")) {
                         ForEach(Self.layouts, id: \.0) { value, en, tr in
-                            row(L(en, tr), icon: nil, selected: current.photo.layout == value) { update { $0.photo.layout = value } }
+                            row(L(LocalizedText(stringLiteral: en), tr), icon: nil, selected: current.photo.layout == value) { update { $0.photo.layout = value } }
                         }
                     }
                     Section(L("Time style", "Saat stili")) {
@@ -56,7 +56,7 @@ struct PhotoFaceSettingsView: View {
                     }
                     Section(L("Shown with the time", "Saatle birlikte")) {
                         ForEach(Self.values, id: \.0) { value, en, tr, icon in
-                            row(L(en, tr), icon: icon, selected: current.valueType == value) { update { $0.valueType = value } }
+                            row(L(LocalizedText(stringLiteral: en), tr), icon: icon, selected: current.valueType == value) { update { $0.valueType = value } }
                         }
                     }
                 }

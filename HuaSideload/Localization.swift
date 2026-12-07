@@ -99,6 +99,8 @@ struct LocalizedText: ExpressibleByStringInterpolation {
 }
 
 /// Picks the text for the in-app language.
+/// No String overload: Swift 6.4 picks it even for interpolated literals, so their translations were lost.
+/// For a text kept in a variable, pass LocalizedText(stringLiteral: variable).
 func L(_ english: LocalizedText, _ turkish: String) -> String {
     switch AppLanguage.current {
     case .english: return english.english
@@ -108,11 +110,6 @@ func L(_ english: LocalizedText, _ turkish: String) -> String {
     }
 }
 
-/// For calls that pass a variable instead of a text written in the code.
-@_disfavoredOverload
-func L(_ english: String, _ turkish: String) -> String {
-    L(LocalizedText(stringLiteral: english), turkish)
-}
 
 enum AppInfo {
     // CFBundleDisplayName, so a fork or a private build can carry its own name

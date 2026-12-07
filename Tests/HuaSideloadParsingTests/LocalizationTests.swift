@@ -53,7 +53,7 @@ final class LocalizationTests: XCTestCase {
         use(.catalan)
         XCTAssertEqual(L("A text nobody translated \(n)", "x"), "A text nobody translated 7")
         let variable = "Not in the table"
-        XCTAssertEqual(L(variable, "x"), "Not in the table")
+        XCTAssertEqual(L(LocalizedText(stringLiteral: variable), "x"), "Not in the table")
     }
 
     func testPositionalPlaceholders() {
