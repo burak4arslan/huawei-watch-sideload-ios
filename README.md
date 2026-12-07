@@ -250,5 +250,9 @@ Please report how it goes on your watch.
 - The games are fan-made tributes and are not affiliated with the original games or their owners: Dino follows Chrome's offline dinosaur game, Flappy is inspired by Flappy Bird, Snake by the classic Nokia game. All their images are drawn by the scripts in this repository.
 - `bridge.js` follows the logic of Huawei's Wear Engine lite wearable JS SDK (Apache-2.0), trimmed down.
 - [The-jawi](https://github.com/The-jawi) contributed the tolerant HiChain reply parsing, the setup messages after pairing, Keychain storage for pairing keys, watch face confirmation (service 0x27), the unit tests and the IPA build workflow, while getting a Watch Fit 4 Pro to pair.
+- [huydung1232007](https://github.com/huydung1232007) ported the HiChain Lite pairing from Gadgetbridge for the GT 2 Pro.
+- [MartinCastellano](https://github.com/MartinCastellano) fixed reconnecting when iOS restores a watch that is still connected.
+- [samuelf-dev](https://github.com/samuelf-dev) added the Spanish and Catalan translations.
+- Thanks to everyone who tried it on their own watch and reported back in the issues: [megger-cgfx](https://github.com/megger-cgfx), [arduinix52](https://github.com/arduinix52), [Sentiax](https://github.com/Sentiax), [miyuaoki0385](https://github.com/miyuaoki0385), [TalhaKarasu](https://github.com/TalhaKarasu), [macixovv](https://github.com/macixovv), [IEBsystems](https://github.com/IEBsystems), [mascotic](https://github.com/mascotic), [htthinh1999](https://github.com/htthinh1999), [MahmoudPayne](https://github.com/MahmoudPayne) and [J0KER-PR1EST](https://github.com/J0KER-PR1EST).
 
 HUAWEI, HarmonyOS and AppGallery are trademarks of Huawei Technologies Co., Ltd. This project is not affiliated with Huawei.
