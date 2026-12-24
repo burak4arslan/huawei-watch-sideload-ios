@@ -121,7 +121,8 @@ Settings → General → VPN & Device Management → trust your Apple ID, and tu
 free Apple ID the app has to be reinstalled every 7 days. If your own watch apps will message the phone ([developer guide](docs/DEVELOPMENT.md#24-talking-to-the-phone)), build
 the app yourself instead: the sideloading tool may change the bundle ID.
 To build an unsigned IPA with your own bundle ID without a Mac, fork the repository and run
-*Actions → Build unsigned IPA*.
+*Actions → Build unsigned IPA*. If the run stops after about 15 minutes with *The job was not acquired by Runner*,
+GitHub had no free macOS machine. Your code is fine; run it again later.
 Running it inside [LiveContainer](https://github.com/LiveContainer/LiveContainer)? If the Files picker doesn't respond, turn on **Fix File Picker** and **(Legacy) Fix File Picker** in LiveContainer's settings for the app ([#11](https://github.com/burak4arslan/huawei-watch-sideload-ios/issues/11)).
 
 **Building it yourself (Mac + Xcode):**
