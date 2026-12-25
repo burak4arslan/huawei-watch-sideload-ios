@@ -978,14 +978,19 @@ final class WatchLink: NSObject, ObservableObject {
                 self.installedApps = apps
                 self.installedAppsLoaded = true
                 let mine = apps.contains { $0.package == app.package }
-                self.append(mine ? .success : .error, mine ? L("\(app.name) is installed on the watch 🎉", "\(app.name) saatte kurulu 🎉")
-                            : L("\(app.name) is not on the watch. For error 103 see README > Troubleshooting",
-                                "\(app.name) saatin listesinde yok. 103 hatası için README > Troubleshooting"))
-                // 103 wins: an older build of the same package may still be on the watch
+                // 103 wins: an older build of the same package may still be on the watch, and going by the list alone
+                // would call the rejected install a success
                 let why103 = Self.installFailureHint(percent: self.lastInstallPercent)
                 if self.lastInstallStatus == 103 {
+                    if mine {
+                        self.append(.info, L("The build of \(app.name) that was already on the watch is still there",
+                                             "\(app.name) uygulamasının saatte önceden kurulu olan sürümü duruyor"))
+                    }
                     self.appInstallStatus = AppInstallStatus(text: L("The watch rejected \(app.name) (103)", "Saat \(app.name) uygulamasını reddetti (103)"), ok: false, hint: why103)
                 } else {
+                    self.append(mine ? .success : .error, mine ? L("\(app.name) is installed on the watch 🎉", "\(app.name) saatte kurulu 🎉")
+                                : L("\(app.name) is not on the watch. For error 103 see README > Troubleshooting",
+                                    "\(app.name) saatin listesinde yok. 103 hatası için README > Troubleshooting"))
                     self.appInstallStatus = mine ? AppInstallStatus(text: L("\(app.name) installed", "\(app.name) kuruldu"), ok: true)
                         : AppInstallStatus(text: L("\(app.name) could not be installed", "\(app.name) kurulamadı"), ok: false, hint: why103)
                 }
