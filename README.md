@@ -168,6 +168,8 @@ incoming call. HuaSideload rings the watch with such a call:
 Good to know:
 - The watch has to be connected to the iPhone for calls. If phone or Teams calls ring on the watch, it is; if not, the
   app says so (connect it in the iPhone's Bluetooth settings).
+- If a Focus on the iPhone (Do Not Disturb, Sleep…) blocks the call, nothing rings and the app says so. Turn the
+  Focus off and try again.
 - **Phone-call quality** (mono, voice bandwidth). If it crackles, turn the volume down a bit or pick an equalizer
   preset that cuts bass (the speaker is tiny).
 - While it plays, the watch shows its call screen. It can't be left, and its buttons don't reach the phone: change

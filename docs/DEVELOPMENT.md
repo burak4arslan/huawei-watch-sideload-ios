@@ -149,8 +149,9 @@ inside each game folder.
 ### 2.6 The watch speaker in your features
 
 How the watch speaker works for users is in the [README, section 3.1](../README.md#31-listening-on-the-watch-speaker).
-`host.speaker` (`WatchSpeaker`) tells when the speaker is on and off (`onPlaying`, `onEnded`), can ring the watch
-(`ring()`), and reports gestures with the watch's volume panel (`onVolumeGesture`): down a little and right back up,
+`host.speaker` (`WatchSpeaker`) tells when the speaker is on and off (`onPlaying`, `onEnded`) or could not be opened
+(`onFailed`, with the reason: e.g. a Focus on the iPhone blocked the call), can ring the watch (`ring()`), and reports
+gestures with the watch's volume panel (`onVolumeGesture`): down a little and right back up,
 that twice, or down to the bottom and up again. The watch never changes the volume on its own, so a feature can use
 them to control its own player, e.g. through the Spotify Web API. (The mic button can't be used reliably: in quiet
 parts of a song the watch mutes its mic on its own too.)

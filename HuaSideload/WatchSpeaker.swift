@@ -34,6 +34,9 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
     // The speaker is on / the call ended
     var onPlaying: (() -> Void)?
     var onEnded: (() -> Void)?
+    // ring() did not lead to an open speaker (iOS refused the call, no audio route…); argument: the reason, as shown
+    // in the status. onEnded does not follow it.
+    var onFailed: ((String) -> Void)?
     // The mic was switched off on the watch and on again; argument: how long it was off (seconds)
     var onMicToggled: ((TimeInterval) -> Void)?
     // The watch mic's audio while the speaker is on, for a feature that listens (e.g. voice commands).
@@ -107,9 +110,20 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
                 guard let error else { return }
                 self.callID = nil
                 self.state = .idle
-                self.fail(L("Could not start the call: ", "Arama başlatılamadı: ") + error.localizedDescription)
+                self.fail(Self.callFailure(error))
             }
         }
+    }
+
+    // Why iOS refused the incoming call. The common one is a Focus (Do Not Disturb, Sleep…): nothing rings, and the
+    // system's own error text ("The operation couldn't be completed…") does not say why.
+    private static func callFailure(_ error: Error) -> String {
+        let error = error as NSError
+        if error.domain == CXErrorDomainIncomingCall, error.code == CXErrorCodeIncomingCallError.Code.filteredByDoNotDisturb.rawValue {
+            return L("A Focus on the iPhone (such as Do Not Disturb) blocked the call. Turn the Focus off and try again.",
+                     "iPhone'daki bir Odak (ör. Rahatsız Etme) aramayı engelledi. Odağı kapatıp yeniden dene.")
+        }
+        return L("Could not start the call: ", "Arama başlatılamadı: ") + error.localizedDescription
     }
 
     func stop() {
@@ -281,6 +295,7 @@ final class WatchSpeaker: NSObject, ObservableObject, CXProviderDelegate {
     private func fail(_ text: String) {
         status = text
         log(.error, L("Watch speaker: ", "Saatin hoparlörü: ") + text)
+        onFailed?(text)
     }
 
     // MARK: - CallKit
